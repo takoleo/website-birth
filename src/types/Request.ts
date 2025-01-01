@@ -1,7 +1,7 @@
 import {Compagny} from "./Compagny.ts";
 import {Profile} from "./Profiles.ts";
 
-export  type request= {
+export  type Request= {
     id:string;
     comment:string|number;
     picture:string

@@ -2,7 +2,7 @@ import {Link} from "react-router-dom";
 
 function Home() {
     return (
-        <section className="container flex flex-col justify-center items-center min-h-screen">
+        <section className="container flex flex-col justify-center items-center min-h-screen ">
            <article className="bg-white px-16 py-16 text-center rounded-sm shadow">
                <h1 className="text-2xl mb-12 uppercase">Birth management</h1>
                <Link

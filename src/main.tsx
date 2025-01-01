@@ -6,7 +6,8 @@ import {router} from "./RoutesProject/Root.tsx";
 
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+  <StrictMode >
       <RouterProvider router={router} />
+<span className=""></span>
   </StrictMode>,
 )
