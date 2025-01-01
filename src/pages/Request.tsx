@@ -5,13 +5,15 @@ import RequestComponent from "@/component/RequestComponent/RequestComponent";
 
 function Request() {
 
-    const {varRequest} = UseRequest();
+    const {varRequest,sortByStatusRequest} = UseRequest();
 
     return (
         <div className=" bg-white shadow-md rounded-md">
-            <RequestComponent requests={varRequest} />
+            <RequestComponent
+                              requests={varRequest}
+                              sortByStatusRequest={sortByStatusRequest}
+            />
         </div>
     )
 }
-
 export default Request
