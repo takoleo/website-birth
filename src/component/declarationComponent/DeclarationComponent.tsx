@@ -11,9 +11,7 @@ type Props = {
 
 
 function DeclarationComponent(props: Props) {
-             const {declaration,sortByStatus,sortByDate} = props
-
-
+             const {declaration,sortByStatus} = props
         return (
                <>
                 <article className="grid grid-cols-12 items-center p-2">

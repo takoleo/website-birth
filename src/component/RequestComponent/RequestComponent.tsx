@@ -3,8 +3,6 @@ import {Request} from "@/types/Request";
 import RequestItems from "@/component/RequestComponent/RequestItems";
 import { BiSort } from "react-icons/bi";
 
-
-
     type Props = {
         requests: Request[];
         sortByStatusRequest: ()=> void;
