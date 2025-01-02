@@ -6,17 +6,23 @@ import { BiSort } from "react-icons/bi";
 type Props = {
     declaration: Declaration[];
     sortByStatus: ()=> void;
+    sortByDate: ()=> void;
 }
 
 
 function DeclarationComponent(props: Props) {
-             const {declaration,sortByStatus} = props
+             const {declaration,sortByStatus,sortByDate} = props
 
 
         return (
                <>
                 <article className="grid grid-cols-12 items-center p-2">
-                    <span className={`font-bold  p-2 `}>Date</span>
+
+                    <button type="button"   onClick={sortByStatus} className={`font-bold  p-2 text-center flex justify-between items-center `}>
+                            Date
+                            <BiSort/>
+                    </button>
+
                     <span className={`font-bold  p-2  col-span-2`} >Child</span>
                     <span className={`font-bold  p-2`}>Dateofbirth</span>
                     <span className={`font-bold  p-2`}>Hospital</span>

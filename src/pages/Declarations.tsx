@@ -16,13 +16,14 @@ function Declarations() {
         },[]);
 */
 
-        const {declaration,sortByStatus}=useDeclaration();
+        const {declaration,sortByStatus,sortByDate}=useDeclaration();
 
         return (
             <div className=" bg-white shadow-md rounded-md">
                 <DeclarationComponent
                     declaration={declaration}
                     sortByStatus={sortByStatus}
+                    sortByDate={sortByDate}
                 />
             </div>
         )
