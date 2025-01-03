@@ -4,4 +4,5 @@ export type Profile = {
     lastName: string;
     eyeColor?: string;
     birthDate?: string;
+    birthTime?:string;
 }

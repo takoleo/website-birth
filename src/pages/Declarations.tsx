@@ -23,7 +23,7 @@ function Declarations() {
                             <input  type="text" name="" id="searchByName" placeholder="Search by name"
                                     className="bg-gray-200 px-3 py-2 rounded-md w-96"
                                     ref={filterRef}
-                                    onKeyUp={filterDeclaration}
+                                    onChange={filterDeclaration}
                             />
 
                           <Link to={"/private/declaration/new"} className="bg-green-600 rounded-md text-white px-3 py-2"  >

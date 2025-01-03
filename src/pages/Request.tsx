@@ -14,7 +14,7 @@ function Request() {
                <input type="text" name="" id="searchByName" placeholder="search by name"
                       className="bg-gray-200 px-3 py-2 rounded-md w-96"
                       ref={filterRef}
-                      onKeyUp={filterRequest}
+                      onChange={filterRequest}
                />
 
                 <Link to="/private/request/new" className="bg-green-600 rounded-md text-white px-3 py-2"  >
