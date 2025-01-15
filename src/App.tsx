@@ -1,11 +1,14 @@
 import {Outlet} from "react-router-dom";
+import ApplicationContextProvider from "@/context/ApplicationContextProvider";
 
 function App() {
 
   return (
-    <main className="bg-blue-200 min-h-screen">
-        <Outlet />
-    </main>
+   <ApplicationContextProvider>
+       <main className="bg-blue-200 min-h-screen">
+           <Outlet />
+       </main>
+   </ApplicationContextProvider>
   )
 }
 

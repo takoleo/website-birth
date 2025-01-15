@@ -35,6 +35,8 @@ const getStatusLabel = (status: string)=>{
         default:
             return "";
     }
-}
 
-export {getStatusColors,getStatusLabel}
+}
+const STATUS =["NEW","ON_GOING","VALIDATED","REJECTED",""]
+
+export {getStatusColors,getStatusLabel,STATUS}

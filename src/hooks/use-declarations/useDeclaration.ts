@@ -1,102 +1,126 @@
-import {useEffect, useRef, useState} from "react";
+import {useContext, useEffect, useRef, useState} from "react";
 import {Declaration} from "@/types/Declaration";
 import {searchFromJsonDb} from "@/services/declaratioService";
+import {ApplicationContext} from "@/context/ApplicationContextProvider";
 
 function useDeclaration(){
+
+    const {state, updateDeclaration,updateDeclarationStatus} = useContext(ApplicationContext)
     const filterRef = useRef<any>();
     const [statusOrder, setStatusOrder] = useState(1);
     const [dateOrder, setDateOrder] = useState(1);
-    const [declaration, setDeclaration] = useState<Declaration[]>([]);
+    const [declaration, setDeclaration] = useState<Declaration[]>(state.declarations);
     const [filteredDeclaration, setFilteredDeclaration] = useState<Declaration[]>([]);
 
-        const sortByDate = () => {
+    const updateStatusWithOutContext = (data: {id:string, status:string})=>{
+                         const toUpdate=declaration.filter(({id}:Declaration) => id=== data.id)[0];
+                         const update = {...toUpdate, status: data.status}
+                         const toKeep=declaration.filter(({id}:Declaration) => id !== data.id);
 
-            const sortedDateDeclaration = declaration.sort((itemOne:Declaration, itemTwo:Declaration)=>{
 
-                const {registered: itemOneDate} = itemOne;
-                const {registered: itemTwoDate} = itemTwo;
-                const jsDateOne = itemOneDate.split(" ")[0];
-                const jsDateTwo = itemTwoDate.split(" ")[0];
-                const result = new Date(jsDateOne).getTime() - new Date(jsDateTwo).getTime();
-                           setDateOrder(dateOrder* -1);
 
-                    /*if(dateOrder===1){
-                        setDateOrder(-1)
-                    }else {
-                        setDateOrder(1)
-                    }
+       setDeclaration([...toKeep,update]);
+    }
+    const updateStatus=(data: {id:string, status:string}) => updateDeclarationStatus(data);
 
-                    if(itemOneStatus===itemTwoStatus){
-                        result= 0;
-                    }else if (itemOneStatus>itemTwoStatus){
-                        result=1;
-                    }else {
-                        result=  -1;
-                    }*/
+                const sortByDate = () => {
 
-                    return result*dateOrder;
-            });
-            setDeclaration([...sortedDateDeclaration])
+                    const sortedDateDeclaration = declaration.sort((itemOne:Declaration, itemTwo:Declaration)=>{
 
-        }
+                        const {registered: itemOneDate} = itemOne;
+                        const {registered: itemTwoDate} = itemTwo;
+                        const jsDateOne = itemOneDate.split(" ")[0];
+                        const jsDateTwo = itemTwoDate.split(" ")[0];
+                        const result = new Date(jsDateOne).getTime() - new Date(jsDateTwo).getTime();
+                                   setDateOrder(dateOrder* -1);
 
-        const sortByStatus = () => {
-         const sortedDeclaration = declaration.sort((itemOne:Declaration, itemTwo:Declaration)=>{
+                            /*if(dateOrder===1){
+                                setDateOrder(-1)
+                            }else {
+                                setDateOrder(1)
+                            }
 
-                  const {status: itemOneStatus} = itemOne;
-                  const {status: itemTwoStatus} = itemTwo;
+                            if(itemOneStatus===itemTwoStatus){
+                                result= 0;
+                            }else if (itemOneStatus>itemTwoStatus){
+                                result=1;
+                            }else {
+                                result=  -1;
+                            }*/
 
-                   let result = 0;
+                            return result*dateOrder;
+                    });
+                    setDeclaration([...sortedDateDeclaration])
 
-                   if(statusOrder===1){
-                       setStatusOrder(-1)
-                   }else {
-                       setStatusOrder(1)
-                   }
+                }
 
-                   if(itemOneStatus===itemTwoStatus){
-                       result= 0;
-                   }else if (itemOneStatus>itemTwoStatus){
-                       result=1;
-                   }else {
-                     result=  -1;
-                   }
-                  return result*statusOrder;
-            });
+                 const sortByStatus = () => {
+                 const sortedDeclaration = declaration.sort((itemOne:Declaration, itemTwo:Declaration)=>{
 
-         setDeclaration([...sortedDeclaration])
+                          const {status: itemOneStatus} = itemOne;
+                          const {status: itemTwoStatus} = itemTwo;
 
-        }
+                           let result = 0;
 
-        const filterDeclaration = ()=>{
-               const currentRef= filterRef.current.value ||"";
-                     if(currentRef.length >= 1){
-                            const  filteredDeclarations = declaration
-                                .filter((item:Declaration) =>{
-                                    const {child:{ firstName, lastName },
-                                    }=item;
-                                         return(
-                                              firstName.toLowerCase().indexOf(currentRef.toLowerCase()) > -1 ||
-                                              lastName.toLowerCase().includes(currentRef.toLowerCase())
-                                         );
-                                });
-                            setFilteredDeclaration([...filteredDeclarations])
-                     }else {
-                            setFilteredDeclaration([...declaration])
-                     }
-             };
+                           if(statusOrder===1){
+                               setStatusOrder(-1)
+                           }else {
+                               setStatusOrder(1)
+                           }
+
+                           if(itemOneStatus===itemTwoStatus){
+                               result= 0;
+                           }else if (itemOneStatus>itemTwoStatus){
+                               result=1;
+                           }else {
+                             result=  -1;
+                           }
+                          return result*statusOrder;
+                    });
+
+                 setDeclaration([...sortedDeclaration])
+
+                }
+
+                const filterDeclaration = ()=>{
+                       const currentRef= filterRef.current.value ||"";
+                             if(currentRef.length >= 1){
+                                    const  filteredDeclarations = declaration
+                                        .filter((item:Declaration) =>{
+                                            const {child:{ firstName, lastName },
+                                            }=item;
+                                                 return(
+                                                      firstName.toLowerCase().indexOf(currentRef.toLowerCase()) > -1 ||
+                                                      lastName.toLowerCase().includes(currentRef.toLowerCase())
+                                                 );
+                                        });
+                                    setFilteredDeclaration([...filteredDeclarations])
+                             }else {
+                                    setFilteredDeclaration([...declaration])
+                             }
+                     };
 
 
             const  getDeclaration= async ()=>{
                 const data = await searchFromJsonDb('declaration')
                 setDeclaration(data);
+                updateDeclaration(data);
             }
 
             useEffect(()=>{
                 getDeclaration();
             },[]);
 
-             return{declaration,filterRef,sortByStatus,sortByDate,filterDeclaration,filteredDeclaration }
+             return{
+                      state,
+                      declaration,
+                      filterRef,
+                      sortByStatus,
+                      sortByDate,
+                      filterDeclaration,
+                      filteredDeclaration,
+                      updateStatus
+                   }
 }
 
 export {useDeclaration}

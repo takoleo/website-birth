@@ -1,16 +1,30 @@
 
 // type des property
-type Props = {
-    classes: string;
-    children: React.ReactElement
-    action:()=> null;
-}
+import {getStatusLabel, STATUS} from "@/Utils";
 
-function ActionButton({classes, children, action}: Props) {
+type Props = {
+                id:string,
+                classes: string;
+                children?: React.ReactElement
+                action: (data: {id:string, status:string })=>void;
+              }
+
+function ActionButton({classes, action,id}: Props) {
+
     return (
-        <button type="button" className={`p-2 text-center ${classes}`}>
-            {children}
-        </button>
-    )
+              <div className={`${classes}`}>
+                      <select  onChange={(event:any) =>{
+                            const status= event.target.value;
+                            action({id:id,status:status})
+                      }}>
+                          <option>Select the status</option>
+                                    {STATUS.map((item:string)=>(
+                                        <option value={item} key={`${id}-${item}`}>
+                                            {getStatusLabel(item)}
+                                        </option>
+                          ))}
+                      </select>
+              </div>
+    );
 }
 export default ActionButton

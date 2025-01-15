@@ -2,13 +2,15 @@ import {formatDate, getStatusColors, getStatusLabel} from "@/Utils";
 import ActionButton from "@/shared/ActionButton";
 import StatusBadge from "@/shared/StatusBadge";
 import {Declaration} from "@/types/Declaration";
+import actionButton from "@/shared/ActionButton";
 
 type Props = {
-             declaration: Declaration;
-             index: number;
+                 declaration: Declaration;
+                 index: number;
+                 action:(data:{id:string, status:string })=>void; // question
              }
 
-function DeclarationItems({declaration:item, index}:Props) {
+function DeclarationItems({declaration:item,action, index}:Props) {
     return (
         <article  className={`grid grid-cols-12 border-t border-gray-300 col-span-2 items-center ${index % 2 === 0? 'bg-gray-200':null}`}>
 
@@ -38,8 +40,7 @@ function DeclarationItems({declaration:item, index}:Props) {
 
              <StatusBadge status={item.status}/>
 
-            <ActionButton classes="p-2 col-span-2 flex-col"  action={()=> null} >
-                <span>Action</span>
+            <ActionButton classes="p-2  col-span-2 flex-col"  action={action}  id={`${item.id}`}>
             </ActionButton>
 
         </article>

@@ -7,5 +7,21 @@
 
            const data = await response.json();
            return data;
+
       }
-    export {searchFromJsonDb};
+/*=========================== post =========================*/
+
+      const create = async (url:string,body:any)=>{
+          const response =await fetch(`${host}/${url}`,
+                              {
+                                        headers:{'accept':'application/json','content-type':'application/json'},
+                                        body: JSON.stringify(body),
+                                        method:'POST'
+
+                                  }
+                          )
+          return response;
+
+      }
+
+    export {searchFromJsonDb,create};

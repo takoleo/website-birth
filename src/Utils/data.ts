@@ -16,4 +16,16 @@
              label: 'The mail.'
          }
  ]
- export {NAV_LINK}
+ const UPDATE_DECLARATION = "UPDATE_DECLARATION";
+ const UPDATE_DECLARATION_STATUS = "UPDATE_DECLARATION_STATUS";
+
+ const INITIAL_STATE = {declaration:[]}
+ export {
+            NAV_LINK,
+            UPDATE_DECLARATION,
+            INITIAL_STATE,
+            UPDATE_DECLARATION_STATUS
+        }
+
+
+

@@ -12,7 +12,7 @@ function Request() {
         <>
             <div className=" bg-white shadow-md rounded-md mb-3 flex justify-between item-center py-3 px-3">
                <input type="text" name="" id="searchByName" placeholder="search by name"
-                      className="bg-gray-200 px-3 py-2 rounded-md w-96"
+                      className="bg-gray-200 px-3 py-2 rounded-md !w-96"
                       ref={filterRef}
                       onChange={filterRequest}
                />
