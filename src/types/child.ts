@@ -1,5 +1,5 @@
 export type Child ={
-    gender: string;
+    civility: string;
     firstName: string;
     lastName: string;
     eyeColor ? : string;

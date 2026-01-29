@@ -1,4 +1,4 @@
-import {Compagny} from "./Compagny.ts";
+import {Company} from "./company.ts";
 import {Profile} from "./Profiles.ts";
 
 export  type Request= {
@@ -6,7 +6,7 @@ export  type Request= {
     comment:string|number;
     picture:string
     status:string;
-    compagny: Compagny;
+    compagny: Company;
     firstParent: Profile;
     secondParent:Profile;
     registered:string;

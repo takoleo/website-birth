@@ -10,10 +10,8 @@ function Home() {
                    className="border border-blue-600 text-black-600 px-6 py-4 mr-5 rounded-md hover:bg-blue-600 hover:text-white ">
                    Declaration
                </Link>
-
            </article>
         </section>
     )
 }
-
 export default Home

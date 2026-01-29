@@ -7,10 +7,13 @@ import { BiSort } from "react-icons/bi";
         requests: Request[];
         sortByStatusRequest: ()=> void;
         sortByDateRequest: ()=> void;
+        updateStatus: (props:any)=>void;
+
     }
 
     function RequestComponent(props:Props) {
-      const  {requests,sortByStatusRequest,sortByDateRequest} = props
+
+      const  {requests=[],sortByStatusRequest,sortByDateRequest,updateStatus} = props
 
         return (
             <>
@@ -22,7 +25,7 @@ import { BiSort } from "react-icons/bi";
                     </button>
 
                     <span className={`font-bold   p-2  col-span-2`} >Child</span>
-                    <span className={`font-bold  p-2`}>Dateofbirth</span>
+                    <span className={`font-bold  p-2`}>DateOfBirth</span>
                     <span className={`font-bold  p-2`}>Hospital</span>
                     <span className={`font-bold  p-2 col-span-2`} >Parent 1</span>
                     <span className={`font-bold  p-2 col-span-2`} >Parent 2</span>
@@ -32,16 +35,24 @@ import { BiSort } from "react-icons/bi";
                      <BiSort/>
                     </button>
 
-                    <span className={`font-bold  p-2 col-span-2 text-center`}>Action</span>
+                    <span className={`font-bold  p-2 col-span-2 text-center`}>Action...</span>
                 </article>
 
-                    {requests.map((item:Request,index:number) =>(
-                        <RequestItems requests={item} index={index} key={item.id}/>
-                    ))}
+                {requests && requests.length ? (
+                    <>
+                        {requests.map((item:Request,index:number) =>(
+                                <RequestItems
+                                    action={updateStatus}
+                                    requests={item}
+                                    index={index}
+                                    key={item.id}
+                                />
+                            ))}
+                    </>
+                ):null}
+
 
             </>
-        )
-
-    }
+        )}
 
     export default RequestComponent

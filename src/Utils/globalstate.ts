@@ -1,0 +1,26 @@
+const APPLICATION_STATE = {
+    title:"Default Title",
+    requests: [],
+    declaration:[]
+}
+const APPLICATION_STATE_KEY ="application-state-key";
+const UPDATE_TITLE = "UPDATE_TITLE";
+const SET_REQUEST= "SET_REQUEST";
+const FILTER_REQUEST= "FILTER_REQUEST";
+const SET_REQUEST_STATUS="SET_REQUEST_STATUS"
+const SET_TOKEN="SET_TOKEN"
+const LOGOUT="LOGOUT"
+const SET_CURRENT_USER="SET_CURRENT_USER"
+const DELETE_TOKEN="DELETE_TOKEN"
+
+export {APPLICATION_STATE,
+       SET_REQUEST_STATUS,
+       UPDATE_TITLE,
+       SET_REQUEST,
+       FILTER_REQUEST,
+       APPLICATION_STATE_KEY,
+       SET_TOKEN,
+       DELETE_TOKEN,
+       LOGOUT,
+    SET_CURRENT_USER
+}

@@ -16,15 +16,21 @@
              label: 'The mail.'
          }
  ]
- const UPDATE_DECLARATION = "UPDATE_DECLARATION";
- const UPDATE_DECLARATION_STATUS = "UPDATE_DECLARATION_STATUS";
 
- const INITIAL_STATE = {declaration:[]}
+ const UPDATE_DECLARATION = "UPDATE_DECLARATION";
+ const UPDATE_REQUEST = "UPDATE_REQUEST";
+
+ const UPDATE_DECLARATION_STATUS = "UPDATE_DECLARATION_STATUS";
+ const UPDATE_REQUEST_STATUS = "UPDATE_REQUEST_STATUS";
+ const INITIAL_STATE = {declarations:[]} //empty table
+
  export {
             NAV_LINK,
             UPDATE_DECLARATION,
+            UPDATE_REQUEST,
             INITIAL_STATE,
-            UPDATE_DECLARATION_STATUS
+            UPDATE_DECLARATION_STATUS,
+            UPDATE_REQUEST_STATUS
         }
 
 

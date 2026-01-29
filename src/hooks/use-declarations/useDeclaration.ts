@@ -1,29 +1,56 @@
 import {useContext, useEffect, useRef, useState} from "react";
 import {Declaration} from "@/types/Declaration";
-import {searchFromJsonDb} from "@/services/declaratioService";
-import {ApplicationContext} from "@/context/ApplicationContextProvider";
+import {partialUpdate, searchFromJsonDb} from "@/services/indexe.ts";
+import {GlobalApplicationContext} from "@/context/global/GlobalApplicationContextProvider.tsx";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+
+
 
 function useDeclaration(){
+    const queryClient =  useQueryClient();
 
-    const {state, updateDeclaration,updateDeclarationStatus} = useContext(ApplicationContext)
+
+    const {updateTitle, state:{token}}=useContext(GlobalApplicationContext)
+
+    const {data}= useQuery({
+        queryKey: ['declaration'],
+        queryFn:()=> searchFromJsonDb({path: "declarations", token}),
+        retry:2
+    });
+
+
+    const partialUpdateMutation = useMutation({
+        mutationFn:({path,data}:any) => partialUpdate({path,token,body:data}),
+        onSettled: ()=>{
+            queryClient.invalidateQueries({queryKey:  ['declaration']})
+        }
+    });
+
+
+
+    const {state ,updateDeclarations} = useContext(GlobalApplicationContext)
     const filterRef = useRef<any>();
     const [statusOrder, setStatusOrder] = useState(1);
     const [dateOrder, setDateOrder] = useState(1);
     const [declaration, setDeclaration] = useState<Declaration[]>(state.declarations);
     const [filteredDeclaration, setFilteredDeclaration] = useState<Declaration[]>([]);
 
-    const updateStatusWithOutContext = (data: {id:string, status:string})=>{
-                         const toUpdate=declaration.filter(({id}:Declaration) => id=== data.id)[0];
-                         const update = {...toUpdate, status: data.status}
-                         const toKeep=declaration.filter(({id}:Declaration) => id !== data.id);
+    // const updateStatusWithOutContext = (data: {id:string, status:string})=>{
+    //                      const toUpdate=declaration.filter(({id}:Declaration) => id=== data.id)[0];
+    //                      const update = {...toUpdate, status: data.status}
+    //                      const toKeep=declaration.filter(({id}:Declaration) => id !== data.id);
+    //
+    //
+    //
+    //    setDeclaration([...toKeep,update]);
+    // }
+    
+    const updateStatus=(data: {id:string, status:string}) => { // je recupere les données qu'on veut mettre à jour
+        partialUpdateMutation.mutate({path: `declarations/${data.id}/status`,data})
 
+    };
 
-
-       setDeclaration([...toKeep,update]);
-    }
-    const updateStatus=(data: {id:string, status:string}) => updateDeclarationStatus(data);
-
-                const sortByDate = () => {
+                 const sortByDate = () => {
 
                     const sortedDateDeclaration = declaration.sort((itemOne:Declaration, itemTwo:Declaration)=>{
 
@@ -82,7 +109,7 @@ function useDeclaration(){
 
                 }
 
-                const filterDeclaration = ()=>{
+                 const filterDeclaration = ()=>{
                        const currentRef= filterRef.current.value ||"";
                              if(currentRef.length >= 1){
                                     const  filteredDeclarations = declaration
@@ -101,26 +128,23 @@ function useDeclaration(){
                      };
 
 
-            const  getDeclaration= async ()=>{
-                const data = await searchFromJsonDb('declaration')
-                setDeclaration(data);
-                updateDeclaration(data);
-            }
+                useEffect(()=>{
+                    updateTitle({"title":"Declarations"});
+                   // getDeclaration();
+                   setDeclaration(data); // I put my data from db in declaration variable
+                   updateDeclarations(data);//  I put my data from db in state variable in context
+                },[data]);
 
-            useEffect(()=>{
-                getDeclaration();
-            },[]);
-
-             return{
-                      state,
-                      declaration,
-                      filterRef,
-                      sortByStatus,
-                      sortByDate,
-                      filterDeclaration,
-                      filteredDeclaration,
-                      updateStatus
-                   }
+                 return{
+                          state,
+                          declaration,
+                          filterRef,
+                          sortByStatus,
+                          sortByDate,
+                          filterDeclaration,
+                          filteredDeclaration,
+                          updateStatus
+                       }
 }
 
 export {useDeclaration}

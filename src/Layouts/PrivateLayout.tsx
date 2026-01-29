@@ -1,19 +1,24 @@
-import {Outlet} from "react-router-dom";
+import {Navigate, Outlet} from "react-router-dom";
 import Nav from "../component/nav/nav.tsx";
+import {useContext} from "react";
+import {GlobalApplicationContext} from "@/context/global/GlobalApplicationContextProvider.tsx";
+import Header from "@/shared/Header.tsx";
 
 function PrivateLayout() {
+    const { state: {token},} =useContext(GlobalApplicationContext)
     return (
-        <section className="min-h-screen">
-            <Nav/>
-          <main className="wrapper pl-64 pr-10">
-              <header className="flex justify-between  my-3 text-xl font-bold">
-                  <h3>Declaration</h3>
-                  <h3>Leonel</h3>
-              </header>
-              <Outlet />
-          </main>
+        <>
+            {
+                token ? (<section className="min-h-screen">
+                <Nav/>
+                <main className="wrapper pl-64 pr-10">
+                    <Header/>
+                    <Outlet/>
+                </main>
+                </section>) : <Navigate to={"/connection"}/>
+            }
+        </>
 
-        </section>
     )
 }
 

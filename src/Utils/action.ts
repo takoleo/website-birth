@@ -23,7 +23,7 @@ const getStatusLabel = (status: string)=>{
         case "NEW":
             return "New";
 
-        case "ON_GOING":
+        case "ON GOING":
             return "ON GOING";
 
         case "VALIDATED":
@@ -32,11 +32,19 @@ const getStatusLabel = (status: string)=>{
         case "REJECTED":
             return "REJECTED";
 
+        case "DELETE":
+            return "Delete";
+
         default:
             return "";
     }
 
 }
-const STATUS =["NEW","ON_GOING","VALIDATED","REJECTED",""]
+const STATUS = {
+   "AGENT": ["NEW", "ON GOING", "VALIDATED", "REJECTED"],
+   "PUBLIC": ["NEW",  "DELETE"],
+   "ADMINISTRATOR": ["NEW",  "DELETE"],
+}
+
 
 export {getStatusColors,getStatusLabel,STATUS}
